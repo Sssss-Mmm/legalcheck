@@ -442,10 +442,10 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white selection:bg-indigo-500 selection:text-white flex flex-col">
+    <main className="min-h-screen bg-gray-950 text-white selection:bg-blue-500 selection:text-white flex flex-col">
       {/* Header */}
-      <header className="p-6 flex justify-between items-center border-b border-gray-800 backdrop-blur-md">
-        <h1 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+      <header className="p-6 flex justify-between items-center border-b border-gray-800">
+        <h1 className="text-2xl font-bold text-gray-100 tracking-tight">
           Legal Fact Checker
         </h1>
         {session ? (
@@ -467,15 +467,15 @@ export default function Home() {
       <div className="flex-grow container mx-auto px-4 py-8 flex flex-col max-w-4xl overflow-hidden min-h-0">
         {!session ? (
           <div className="flex-grow flex flex-col items-center justify-center space-y-6 text-center h-full">
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-500">
-              법률 팩트체커에 오신 것을 환영합니다
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-100">
+              이 말, 법적으로 맞을까?
             </h2>
             <p className="text-lg text-gray-400 max-w-xl">
-              복잡한 법률, AI가 명쾌하게 팩트체크 해드립니다. 로그인 후 이전 대화 맥락을 기억하는 꼬리 질문 기능을 활용해 보세요.
+              근로기준법 조문과 판례를 근거로 사실 여부를 확인해 드립니다. 로그인하면 이전 대화를 이어서 질문할 수 있습니다.
             </p>
             <button
               onClick={() => signIn("google")}
-              className="bg-white text-gray-900 font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center gap-3"
+              className="bg-white text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors hover:bg-gray-200 flex items-center gap-3"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
                 <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -489,16 +489,16 @@ export default function Home() {
         ) : (
           <div className="flex h-full overflow-hidden gap-6 min-h-0">
             {/* Sidebar (History) */}
-            <div className="hidden md:flex flex-col w-72 bg-gray-900/40 rounded-2xl border border-gray-700/50 p-4 h-full flex-shrink-0 shadow-lg">
+            <div className="hidden md:flex flex-col w-72 bg-gray-900/40 rounded-lg border border-gray-700/50 p-4 h-full flex-shrink-0">
               <button
                 onClick={startNewChat}
-                className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 px-4 rounded-xl transition-all shadow-sm mb-4 flex items-center justify-center gap-2"
+                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-lg transition-all mb-4 flex items-center justify-center gap-2"
               >
                 <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path></svg>
                 새 대화 시작
               </button>
 
-              <h2 className="text-sm font-bold mb-3 text-indigo-300 uppercase tracking-wider pl-1">이전 기록</h2>
+              <h2 className="text-sm font-bold mb-3 text-blue-300 uppercase tracking-wider pl-1">이전 기록</h2>
               <div className="flex-grow overflow-y-auto space-y-2 custom-scrollbar pr-1">
                 {sessionHistory.length === 0 ? (
                   <div className="text-center text-gray-500 mt-4 text-xs">
@@ -508,7 +508,7 @@ export default function Home() {
                   sessionHistory.map((sess, idx) => (
                     <div
                       key={idx}
-                      className={`border rounded-lg p-3 transition-all group flex justify-between items-center cursor-pointer shadow-sm ${sessionId === sess.id ? "bg-gray-800 border-indigo-500" : "bg-gray-800/50 border-gray-700/50 hover:border-indigo-500/50"}`}
+                      className={`border rounded-lg p-3 transition-all group flex justify-between items-center cursor-pointer ${sessionId === sess.id ? "bg-gray-800 border-blue-500" : "bg-gray-800/50 border-gray-700/50 hover:border-blue-500/50"}`}
                       onClick={() => loadSession(sess.id)}
                     >
                       <div className="overflow-hidden pr-2 flex-grow">
@@ -547,25 +547,25 @@ export default function Home() {
               <div className="flex space-x-4 mb-4 border-b border-gray-700/50 pb-2 flex-shrink-0">
                 <button
                   onClick={() => setActiveTab("chat")}
-                  className={`pb-2 px-2 text-sm font-medium transition-colors ${activeTab === "chat" ? "text-indigo-400 border-b-2 border-indigo-400" : "text-gray-400 hover:text-gray-200"}`}
+                  className={`pb-2 px-2 text-sm font-medium transition-colors ${activeTab === "chat" ? "text-blue-400 border-b-2 border-blue-400" : "text-gray-400 hover:text-gray-200"}`}
                 >
                   팩트체크 대화
                 </button>
                 <button
                   onClick={() => setActiveTab("search")}
-                  className={`pb-2 px-2 text-sm font-medium transition-colors ${activeTab === "search" ? "text-indigo-400 border-b-2 border-indigo-400" : "text-gray-400 hover:text-gray-200"}`}
+                  className={`pb-2 px-2 text-sm font-medium transition-colors ${activeTab === "search" ? "text-blue-400 border-b-2 border-blue-400" : "text-gray-400 hover:text-gray-200"}`}
                 >
                   조문 검색
                 </button>
                 <button
                   onClick={() => setActiveTab("template")}
-                  className={`pb-2 px-2 text-sm font-medium transition-colors ${activeTab === "template" ? "text-indigo-400 border-b-2 border-indigo-400" : "text-gray-400 hover:text-gray-200"}`}
+                  className={`pb-2 px-2 text-sm font-medium transition-colors ${activeTab === "template" ? "text-blue-400 border-b-2 border-blue-400" : "text-gray-400 hover:text-gray-200"}`}
                 >
                   문서 초안 작성
                 </button>
                 <button
                   onClick={() => setActiveTab("history")}
-                  className={`md:hidden pb-2 px-2 text-sm font-medium transition-colors ${activeTab === "history" ? "text-indigo-400 border-b-2 border-indigo-400" : "text-gray-400 hover:text-gray-200"}`}
+                  className={`md:hidden pb-2 px-2 text-sm font-medium transition-colors ${activeTab === "history" ? "text-blue-400 border-b-2 border-blue-400" : "text-gray-400 hover:text-gray-200"}`}
                 >
                   내 이력 및 북마크
                 </button>
@@ -573,7 +573,7 @@ export default function Home() {
 
               {activeTab === "chat" ? (
                 <>
-                  <div ref={chatContainerRef} onScroll={handleChatScroll} className="flex-grow overflow-y-auto space-y-6 pr-2 custom-scrollbar pb-6 rounded-xl">
+                  <div ref={chatContainerRef} onScroll={handleChatScroll} className="flex-grow overflow-y-auto space-y-6 pr-2 custom-scrollbar pb-6 rounded-lg">
                     {chatHistory.length === 0 ? (
                       <div className="h-full flex flex-col items-center justify-center text-gray-500">
                         <p>궁금한 법률 질문을 편하게 입력해주세요.</p>
@@ -581,14 +581,14 @@ export default function Home() {
                         {popularClaims.length > 0 && (
                           <div className="mt-8 overflow-hidden max-w-2xl w-full">
                             <h4 className="text-sm font-bold text-gray-400 mb-4 flex items-center justify-center">
-                              <span className="mr-2">🔥</span>실시간 인기 팩트체크
+                              실시간 인기 팩트체크
                             </h4>
                             <div className="flex flex-wrap gap-2 justify-center">
                               {popularClaims.map((claim, cIdx) => (
                                 <button
                                   key={cIdx}
                                   onClick={() => setQuery(claim)}
-                                  className="bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-indigo-500 text-gray-300 px-4 py-2 rounded-full text-sm transition-all shadow-sm"
+                                  className="bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-blue-500 text-gray-300 px-4 py-2 rounded-full text-sm transition-all"
                                 >
                                   {claim}
                                 </button>
@@ -600,16 +600,16 @@ export default function Home() {
                     ) : (
                       chatHistory.map((msg, idx) => (
                         <div key={idx} className={`flex w-full ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                          <div className={`max-w-[85%] rounded-2xl p-5 ${msg.role === "user"
-                            ? "bg-indigo-600 text-white rounded-br-none shadow-md"
-                            : "bg-gray-800/80 border border-gray-700/50 text-gray-100 rounded-bl-none shadow-lg"
+                          <div className={`max-w-[85%] rounded-lg p-5 ${msg.role === "user"
+                            ? "bg-blue-600 text-white rounded-br-sm"
+                            : "bg-gray-800/80 border border-gray-700/50 text-gray-100 rounded-bl-sm"
                             }`}>
 
                             {msg.role === "user" ? (
                               <div>
                                 {msg.attached_image && (
                                   <div className="mb-3">
-                                    <img src={msg.attached_image} alt="User attachment" className="max-w-xs rounded-xl shadow-sm border border-indigo-400" />
+                                    <img src={msg.attached_image} alt="User attachment" className="max-w-xs rounded-lg border border-blue-400" />
                                   </div>
                                 )}
                                 <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
@@ -617,11 +617,11 @@ export default function Home() {
                             ) : (
                               <div className="flex flex-col space-y-4">
                                 {msg.is_clarification ? (
-                                  <div className="bg-indigo-900/40 p-5 rounded-2xl border border-indigo-500/50 shadow-inner mt-2 mb-2">
-                                    <h4 className="text-sm text-indigo-300 font-bold mb-3 flex items-center">
-                                      <span className="mr-2 text-lg">💡</span>추가 정보가 필요합니다
+                                  <div className="bg-blue-900/40 p-5 rounded-lg border border-blue-500/50 mt-2 mb-2">
+                                    <h4 className="text-sm text-blue-300 font-bold mb-3 flex items-center">
+                                      추가 정보가 필요합니다
                                     </h4>
-                                    <p className="text-[15.5px] text-indigo-50 leading-relaxed whitespace-pre-wrap">
+                                    <p className="text-[15.5px] text-blue-50 leading-relaxed whitespace-pre-wrap">
                                       {msg.section_2_law_explanation}
                                     </p>
                                   </div>
@@ -635,9 +635,9 @@ export default function Home() {
                                     )}
 
                                     {msg.section_1_summary ? (
-                                      <div className="text-gray-100 font-medium leading-relaxed whitespace-pre-wrap text-[16px] mb-2 p-3 bg-gray-900/60 rounded-xl border border-gray-700/50">
-                                        <h4 className="text-sm text-indigo-300 font-bold mb-1 flex items-center">
-                                          <span className="mr-2">📝</span>핵심 요약
+                                      <div className="text-gray-100 font-medium leading-relaxed whitespace-pre-wrap text-[16px] mb-2 p-3 bg-gray-900/60 rounded-lg border border-gray-700/50">
+                                        <h4 className="text-sm text-blue-300 font-bold mb-1 flex items-center">
+                                          핵심 요약
                                         </h4>
                                         {msg.section_1_summary}
                                       </div>
@@ -648,7 +648,7 @@ export default function Home() {
                                     {msg.section_2_law_explanation && (
                                       <div className="text-gray-300 leading-relaxed whitespace-pre-wrap text-[15px] pt-2">
                                         <h4 className="text-sm text-blue-300 font-bold mb-1 flex items-center">
-                                          <span className="mr-2">⚖️</span>법 조문 기준 설명
+                                          법 조문 기준 설명
                                         </h4>
                                         <div className="pl-6 border-l-2 border-blue-500/30">
                                           {msg.section_2_law_explanation}
@@ -657,13 +657,11 @@ export default function Home() {
                                     )}
 
                                     {msg.section_3_real_case_example && (
-                                      <div className="bg-gradient-to-br from-indigo-900/30 to-gray-900/50 p-4 rounded-xl border border-indigo-500/40 mt-3 shadow-sm relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 w-16 h-16 bg-indigo-500/10 rounded-bl-full pointer-events-none"></div>
-                                        <h4 className="text-sm text-indigo-300 font-bold mb-2 flex items-center">
-                                          <span className="mr-2 text-lg">🏛️</span> 
+                                      <div className="bg-gray-900/60 p-4 rounded-lg border border-blue-500/40 mt-3 relative overflow-hidden">
+                                        <h4 className="text-sm text-blue-300 font-bold mb-2 flex items-center">
                                           <span className="tracking-wide">관련 핵심 판례 및 현실 적용 예시</span>
                                         </h4>
-                                        <p className="text-[14.5px] text-gray-200 leading-relaxed whitespace-pre-wrap pl-1 border-l-[3px] border-indigo-500/60 ml-1 py-1">
+                                        <p className="text-[14.5px] text-gray-200 leading-relaxed whitespace-pre-wrap pl-1 border-l-[3px] border-blue-500/60 ml-1 py-1">
                                           {msg.section_3_real_case_example}
                                         </p>
                                       </div>
@@ -672,7 +670,7 @@ export default function Home() {
                                     {msg.section_4_caution && (
                                       <div className="bg-yellow-900/10 p-3 rounded-lg border border-yellow-700/30 mt-3">
                                         <h4 className="text-sm text-yellow-500 font-bold mb-1 flex items-center">
-                                          <span className="mr-2">⚠️</span>주의사항
+                                          주의사항
                                         </h4>
                                         <p className="text-sm text-gray-300 leading-relaxed whitespace-pre-wrap">{msg.section_4_caution}</p>
                                       </div>
@@ -681,7 +679,7 @@ export default function Home() {
                                     {msg.section_5_counseling_recommendation && (
                                       <div className="bg-red-900/10 p-3 rounded-lg border border-red-900/30 mt-3">
                                         <h4 className="text-sm text-red-400 font-bold mb-1 flex items-center">
-                                          <span className="mr-2">👩‍⚖️</span>전문가 상담 건의
+                                          전문가 상담 건의
                                         </h4>
                                         <p className="text-sm text-red-200/80 leading-relaxed whitespace-pre-wrap">{msg.section_5_counseling_recommendation}</p>
                                       </div>
@@ -690,15 +688,15 @@ export default function Home() {
                                     {/* Suggested Follow-ups */}
                                     {msg.section_6_suggested_followups && msg.section_6_suggested_followups.length > 0 && (
                                       <div className="mt-4 pt-3 border-t border-gray-600/50">
-                                        <h4 className="text-sm text-indigo-300 font-bold mb-3 flex items-center">
-                                          <span className="mr-2">💬</span>추천 후속 질문
+                                        <h4 className="text-sm text-blue-300 font-bold mb-3 flex items-center">
+                                          추천 후속 질문
                                         </h4>
                                         <div className="flex flex-wrap gap-2">
                                           {msg.section_6_suggested_followups.map((q, qIdx) => (
                                             <button
                                               key={qIdx}
                                               onClick={() => submitQuery(q)}
-                                              className="bg-gray-800 hover:bg-indigo-600/80 border border-indigo-500/50 text-indigo-200 hover:text-white px-4 py-2 rounded-full text-sm transition-all shadow-sm text-left"
+                                              className="bg-gray-800 hover:bg-blue-600/80 border border-blue-500/50 text-blue-200 hover:text-white px-4 py-2 rounded-full text-sm transition-all text-left"
                                             >
                                               {q}
                                             </button>
@@ -712,9 +710,9 @@ export default function Home() {
                                 {/* Template Generation UI */}
                                 {(msg.verdict === "TRUE" || msg.verdict === "PARTIAL") && !msg.template_content && (
                                   <div className="mt-4 pt-4 border-t border-gray-600/50">
-                                    <div className="flex flex-col items-start bg-indigo-900/20 border border-indigo-500/30 p-4 rounded-xl">
-                                      <h4 className="text-sm font-bold text-indigo-300 mb-2 flex items-center">
-                                        <span className="mr-2">📄</span>실질적 권리 구제를 위한 다음 단계
+                                    <div className="flex flex-col items-start bg-blue-900/20 border border-blue-500/30 p-4 rounded-lg">
+                                      <h4 className="text-sm font-bold text-blue-300 mb-2 flex items-center">
+                                        실질적 권리 구제를 위한 다음 단계
                                       </h4>
                                       <p className="text-xs text-gray-400 mb-4 whitespace-pre-wrap">
                                         노동청 진정서, 내용증명 등 법적 조치를 위한 공식 문서 초안이 필요하신가요? 판명된 팩트를 바탕으로 문서 양식을 자동 작성해 드립니다.
@@ -722,7 +720,7 @@ export default function Home() {
                                       <button
                                         onClick={() => generateTemplate(idx, msg)}
                                         disabled={generatingTemplate[idx]}
-                                        className="bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white px-4 py-2 rounded-lg text-sm transition font-medium flex items-center"
+                                        className="bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 text-white px-4 py-2 rounded-lg text-sm transition font-medium flex items-center"
                                       >
                                         {generatingTemplate[idx] ? (
                                           <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></span>작성 중...</>
@@ -734,24 +732,24 @@ export default function Home() {
 
                                 {msg.template_content && (
                                   <div className="mt-4 pt-4 border-t border-gray-600/50">
-                                    <div className="bg-gray-900 border border-indigo-500 p-4 rounded-xl shadow-lg relative">
+                                    <div className="bg-gray-900 border border-blue-500 p-4 rounded-lg relative">
                                       <div className="flex justify-between items-center mb-4 border-b border-gray-700 pb-3">
                                         <h4 className="text-md font-bold text-white flex items-center">
-                                          <span className="text-indigo-400 mr-2">📄</span>{msg.template_title || "문서 초안"}
+                                          {msg.template_title || "문서 초안"}
                                         </h4>
                                         <button
                                           onClick={() => handleCopyTemplate(msg.template_content!)}
-                                          className="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded transition text-gray-200 flex items-center shadow-sm border border-gray-600"
+                                          className="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded transition text-gray-200 flex items-center border border-gray-600"
                                         >
                                           <svg className="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                                           복사
                                         </button>
                                       </div>
-                                      <div className="bg-gray-800 p-4 rounded-lg font-mono text-xs text-gray-300 whitespace-pre-wrap leading-relaxed max-h-[500px] overflow-y-auto custom-scrollbar shadow-inner border border-gray-700/50">
+                                      <div className="bg-gray-800 p-4 rounded-lg font-mono text-xs text-gray-300 whitespace-pre-wrap leading-relaxed max-h-[500px] overflow-y-auto custom-scrollbar border border-gray-700/50">
                                         {msg.template_content}
                                       </div>
                                       <div className="mt-3 bg-yellow-900/20 text-yellow-500 text-xs p-2.5 rounded-lg border border-yellow-700/30 font-medium">
-                                        ⚠️ 이 양식은 AI 가 생성한 참고용 초안이며 법적 효력을 보장하지 않습니다. 실제 공식 제출 전에 노무사나 변호사 등 전문가의 검토를 받으시기 바랍니다.
+                                        이 양식은 AI 가 생성한 참고용 초안이며 법적 효력을 보장하지 않습니다. 실제 공식 제출 전에 노무사나 변호사 등 전문가의 검토를 받으시기 바랍니다.
                                       </div>
                                     </div>
                                   </div>
@@ -763,8 +761,8 @@ export default function Home() {
                                     <h4 className="text-xs text-gray-400 uppercase tracking-wider mb-2 font-semibold">참고 문서</h4>
                                     <ul className="space-y-1">
                                       {msg.sources.map((src, sIdx) => (
-                                        <li key={sIdx} className="text-xs text-indigo-300 flex items-center">
-                                          <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-2"></span>
+                                        <li key={sIdx} className="text-xs text-blue-300 flex items-center">
+                                          <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
                                           {src}
                                         </li>
                                       ))}
@@ -776,7 +774,7 @@ export default function Home() {
                                 <div className="mt-3 pt-3 flex items-center gap-3 border-t border-gray-700/30">
                                   <button
                                     onClick={() => handleShare(msg)}
-                                    className="text-xs flex items-center gap-1 text-gray-400 hover:text-indigo-400 transition"
+                                    className="text-xs flex items-center gap-1 text-gray-400 hover:text-blue-400 transition"
                                   >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
                                     공유하기
@@ -799,10 +797,10 @@ export default function Home() {
                     )}
                     {loading && (
                       <div className="flex justify-start">
-                        <div className="bg-gray-800/80 border border-gray-700/50 p-4 rounded-2xl rounded-bl-none flex space-x-2">
-                          <div className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce"></div>
-                          <div className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce delay-75"></div>
-                          <div className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce delay-150"></div>
+                        <div className="bg-gray-800/80 border border-gray-700/50 p-4 rounded-lg rounded-bl-sm flex space-x-2">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
+                          <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce delay-75"></div>
+                          <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce delay-150"></div>
                         </div>
                       </div>
                     )}
@@ -812,7 +810,7 @@ export default function Home() {
                   <div className="flex-shrink-0 w-full mt-4 bg-gray-900 pb-10">
                     {selectedImage && (
                       <div className="mb-3 relative inline-block">
-                        <img src={selectedImage} alt="Preview" className="h-20 w-20 object-cover rounded-xl border-2 border-indigo-500 shadow-md" />
+                        <img src={selectedImage} alt="Preview" className="h-20 w-20 object-cover rounded-lg border-2 border-blue-500" />
                         <button
                           onClick={() => setSelectedImage(null)}
                           className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center shadow hover:bg-red-600 font-bold"
@@ -822,11 +820,10 @@ export default function Home() {
                       </div>
                     )}
                     <form onSubmit={handleCheck} className="relative group w-full">
-                      <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-25 transition duration-1000 group-focus-within:opacity-50 group-hover:opacity-50"></div>
-                      <div className="relative flex items-center bg-gray-900 rounded-2xl p-1 border border-gray-700/50 shadow-2xl">
+                      <div className="relative flex items-center bg-gray-900 rounded-lg p-1 border border-gray-700/50">
 
                         {/* Image Upload Button */}
-                        <label className="cursor-pointer text-gray-400 hover:text-indigo-400 p-3 transition-colors">
+                        <label className="cursor-pointer text-gray-400 hover:text-blue-400 p-3 transition-colors">
                           <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
@@ -844,7 +841,7 @@ export default function Home() {
                         <button
                           type="submit"
                           disabled={loading || !query}
-                          className="bg-indigo-600 hover:bg-indigo-500 text-white p-3 rounded-xl transition-all duration-300 mr-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="bg-blue-600 hover:bg-blue-500 text-white p-3 rounded-lg transition-all duration-300 mr-1 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </button>
@@ -860,24 +857,24 @@ export default function Home() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="검색할 규정이나 법령 키워드를 입력하세요..."
-                      className="flex-grow bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500"
+                      className="flex-grow bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500"
                     />
                     <button
                       type="submit"
                       disabled={isSearching || !searchQuery}
-                      className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-xl transition-all disabled:opacity-50"
+                      className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-lg transition-all disabled:opacity-50"
                     >
                       {isSearching ? "검색 중..." : "검색"}
                     </button>
                   </form>
 
-                  <div className="flex-grow overflow-y-auto space-y-4 pr-2 custom-scrollbar pb-6 rounded-xl">
+                  <div className="flex-grow overflow-y-auto space-y-4 pr-2 custom-scrollbar pb-6 rounded-lg">
                     {searchResults.length === 0 && !isSearching ? (
                       <div className="text-center text-gray-500 mt-10">검색 결과가 여기에 표시됩니다.</div>
                     ) : (
                       searchResults.map((result, idx) => (
-                        <div key={idx} className="bg-gray-800 border border-gray-700 rounded-xl p-5 shadow-sm">
-                          <h3 className="text-lg font-bold text-indigo-300 mb-2">
+                        <div key={idx} className="bg-gray-800 border border-gray-700 rounded-lg p-5">
+                          <h3 className="text-lg font-bold text-blue-300 mb-2">
                             {result.law_name} {result.article_number}
                           </h3>
                           <p className="text-gray-300 whitespace-pre-wrap leading-relaxed text-[15px]">
@@ -890,11 +887,11 @@ export default function Home() {
                 </div>
               ) : activeTab === "template" ? (
                 <div className="flex-grow flex flex-col h-full overflow-hidden pb-4">
-                  <h2 className="text-xl font-bold mb-4 text-indigo-300 flex items-center">
-                    <span className="mr-2">📄</span>문서 초안 작성
+                  <h2 className="text-xl font-bold mb-4 text-blue-300 flex items-center">
+                    문서 초안 작성
                   </h2>
-                  <div className="flex-grow overflow-y-auto space-y-4 pr-2 custom-scrollbar pb-6 rounded-xl">
-                    <div className="bg-gray-800 border border-gray-700 rounded-xl p-5 shadow-sm">
+                  <div className="flex-grow overflow-y-auto space-y-4 pr-2 custom-scrollbar pb-6 rounded-lg">
+                    <div className="bg-gray-800 border border-gray-700 rounded-lg p-5">
                       <p className="text-sm text-gray-300 mb-4">
                         팩트체크를 거치지 않고 직접 상황을 입력하여 문서(내용증명, 진정서 등)를 자동 생성할 수 있습니다. 
                       </p>
@@ -902,12 +899,12 @@ export default function Home() {
                         value={templateInput}
                         onChange={(e) => setTemplateInput(e.target.value)}
                         placeholder="예: 2023년 1월부터 3개월간 월급 300만원씩 총 900만원이 밀렸고 사업주는 연락을 피하고 있습니다."
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl p-4 text-white focus:outline-none focus:border-indigo-500 min-h-[150px] mb-4"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-lg p-4 text-white focus:outline-none focus:border-blue-500 min-h-[150px] mb-4"
                       />
                       <button
                         onClick={handleGenerateTabTemplate}
                         disabled={isGeneratingTabTemplate || !templateInput.trim()}
-                        className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 disabled:opacity-50 text-white font-semibold py-3 px-4 rounded-xl transition-all shadow-sm flex items-center justify-center"
+                        className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 disabled:opacity-50 text-white font-semibold py-3 px-4 rounded-lg transition-all flex items-center justify-center"
                       >
                         {isGeneratingTabTemplate ? (
                           <><span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></span>문서 초안 생성 중...</>
@@ -916,24 +913,23 @@ export default function Home() {
                     </div>
 
                     {generatedTemplate && (
-                      <div className="bg-gray-900 border border-indigo-500 p-5 rounded-xl shadow-lg mt-4 mb-4">
+                      <div className="bg-gray-900 border border-blue-500 p-5 rounded-lg mt-4 mb-4">
                         <div className="flex justify-between items-center mb-4 border-b border-gray-700 pb-3">
                           <h4 className="text-lg font-bold text-white flex items-center">
-                            <span className="text-indigo-400 mr-2">📄</span>{generatedTemplate.title}
+                            {generatedTemplate.title}
                           </h4>
                           <button
                             onClick={() => handleCopyTemplate(generatedTemplate.content)}
-                            className="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg transition text-gray-200 flex items-center shadow-sm border border-gray-600 font-medium text-sm"
+                            className="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg transition text-gray-200 flex items-center border border-gray-600 font-medium text-sm"
                           >
                             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                             복사
                           </button>
                         </div>
-                        <div className="bg-gray-800 p-5 rounded-xl font-mono text-sm text-gray-300 whitespace-pre-wrap leading-relaxed border border-gray-700/50">
+                        <div className="bg-gray-800 p-5 rounded-lg font-mono text-sm text-gray-300 whitespace-pre-wrap leading-relaxed border border-gray-700/50">
                           {generatedTemplate.content}
                         </div>
                         <div className="mt-4 bg-yellow-900/20 text-yellow-500 text-sm p-3 rounded-lg border border-yellow-700/30 flex items-start">
-                          <span className="mr-2 mt-0.5 text-lg">⚠️</span>
                           <span className="leading-relaxed">이 양식은 AI 가 생성한 참고용 초안이며 법적 효력을 보장하지 않습니다. 실제 공식 제출 전에 노무사나 변호사 등 전문가의 검토를 받으시기 바랍니다.</span>
                         </div>
                       </div>
@@ -942,7 +938,7 @@ export default function Home() {
                 </div>
               ) : (
                 <div className="flex-grow flex flex-col h-full overflow-hidden pb-4">
-                  <h2 className="text-xl font-bold mb-4 text-indigo-300">이전 팩트체크 기록</h2>
+                  <h2 className="text-xl font-bold mb-4 text-blue-300">이전 팩트체크 기록</h2>
                   <div className="flex-grow overflow-y-auto space-y-3 custom-scrollbar pr-2">
                     {sessionHistory.length === 0 ? (
                       <div className="text-center text-gray-500 mt-10 flex flex-col items-center">
@@ -952,7 +948,7 @@ export default function Home() {
                       </div>
                     ) : (
                       sessionHistory.map((sess, idx) => (
-                        <div key={idx} className="bg-gray-800 border border-gray-700/50 hover:border-indigo-500/50 rounded-xl p-4 transition-all group flex justify-between items-center cursor-pointer shadow-sm" onClick={() => loadSession(sess.id)}>
+                        <div key={idx} className="bg-gray-800 border border-gray-700/50 hover:border-blue-500/50 rounded-lg p-4 transition-all group flex justify-between items-center cursor-pointer" onClick={() => loadSession(sess.id)}>
                           <div className="overflow-hidden pr-4 flex-grow">
                             <h3 className="text-gray-200 font-medium truncate mb-1">
                               {sess.title || "새 질문"}
