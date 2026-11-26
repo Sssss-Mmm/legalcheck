@@ -7,6 +7,7 @@ from langchain_classic.chains import create_history_aware_retriever
 from langchain_classic.chains.combine_documents import create_stuff_documents_chain
 from pydantic import BaseModel, Field
 import json
+from app.services.verdict_utils import parse_verdict
 import logging
 
 from app.core.llm import get_main_llm
@@ -160,6 +161,10 @@ class LegalFactChecker:
                 "section_5_counseling_recommendation": "N/A",
                 "section_6_suggested_followups": []
             }
+
+        # LLM은 '사실'/'일부 사실' 같은 한글 판정을 주므로 프론트·DB가 쓰는 TRUE/PARTIAL/FALSE로 맞춘다
+        if parsed_answer.get("verdict") and parsed_answer["verdict"] != "ERROR":
+            parsed_answer["verdict"] = parse_verdict(parsed_answer["verdict"]).value
         
         return {
             "result": parsed_answer,
