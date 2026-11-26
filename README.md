@@ -6,7 +6,15 @@
 
 Python 3.11 · FastAPI · PostgreSQL · ChromaDB · OpenAI API · Next.js · NextAuth
 
+| 팩트체크 | 문서 초안 |
+|---|---|
+| ![팩트체크 결과](docs/screenshots/factcheck.png) | ![문서 초안 작성](docs/screenshots/template.png) |
+
+<details>
+<summary>첫 화면</summary>
+
 ![첫 화면](docs/screenshots/login.png)
+</details>
 
 ## 주요 기능
 
